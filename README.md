@@ -1,7 +1,6 @@
 # ThreeWayDevotion
 
-Hades II mod that adds Three way Devotion encounters.
-
+Hades II mod that adds a configurable chance to transform a devotion encounter into a three-way devotion encounter when 3 or more gods have been met in a run.
 ## Features
 
 Adds a configurable chance for a devotion encounter to change into a 3-way devotion encounter.
