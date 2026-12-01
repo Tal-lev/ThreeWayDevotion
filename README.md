@@ -20,6 +20,9 @@ This mod was fully Vibe-coded with Gemini 4 Hydrogen on low setting. the prompt 
 
 "In Hades 2 modding. I want you to create a mod using the modding template in the Mods folder. In this mod when reaching a devotion encounter, if at least 3 gods were met in that run, there is a configurable (20% by default) to have a three-way devotion encounter. In a three-way devotion encounter the player chooses between the boons of three different gods that were met in that run. after selecting the first boons the two unpicked gods are spurned leading to an encounter where both spurned gods fire their weapons at the player. After winning the encounter the player has a choice between the two spurned gods. After selecting the 2nd boon the god who was spurned twice has another spurned voiceline and text then the boon is destroyed and the room is considered complete."
 
+a follow up prompt was needed to fix a bug
+"after picking the 2nd loot and the 3rd god leaves the encounter does not end. Ensure the encounter ends after the 3rd god leaves."
+
 the readme and icon were made manually.
 
 ## AI Usage Disclaimer
