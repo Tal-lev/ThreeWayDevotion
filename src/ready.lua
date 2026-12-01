@@ -94,6 +94,7 @@ end)
 
 -- 3. After winning the encounter, offer the 2 spurned gods' boons; spurn the unpicked one a second time
 modutil.mod.Path.Wrap("SpawnRoomReward", function( base, eventSource, args )
+	local args = args or {}
 	local currentRun = CurrentRun
 	local currentRoom = currentRun.CurrentRoom
 	local currentEncounter = currentRoom.Encounter
@@ -137,19 +138,16 @@ modutil.mod.Path.Wrap("SpawnRoomReward", function( base, eventSource, args )
 
 		MapState.RewardPointsUsed[lootPointId] = reward1.ObjectId
 
-		thread(function()
-			waitUntil( UIData.BoonMenuId )
+		waitUntil( UIData.BoonMenuId )
 
-			local secondChosenName = NotifyResultsTable[ UIData.BoonMenuId ]
-			local twiceSpurnedLoot = (reward1.Name == secondChosenName) and reward2 or reward1
+		local secondChosenName = NotifyResultsTable[ UIData.BoonMenuId ]
+		local twiceSpurnedLoot = (reward1.Name == secondChosenName) and reward2 or reward1
 
-			UseableOff({ Ids = { reward1.ObjectId, reward2.ObjectId } })
-			StartDevotionTestPresentation( currentRoom, twiceSpurnedLoot, twiceSpurnedLoot.ObjectId )
-			Destroy({ Ids = { twiceSpurnedLoot.ObjectId } })
-			MapState.RoomRequiredObjects[twiceSpurnedLoot.ObjectId] = nil
-			RemoveInputBlock({ Name = "DevotionTest" })
-			CheckRoomExitsReady( currentRoom )
-		end)
+		UseableOff({ Ids = { reward1.ObjectId, reward2.ObjectId } })
+		StartDevotionTestPresentation( currentRoom, twiceSpurnedLoot, twiceSpurnedLoot.ObjectId )
+		Destroy({ Ids = { twiceSpurnedLoot.ObjectId } })
+		MapState.RoomRequiredObjects[twiceSpurnedLoot.ObjectId] = nil
+		RemoveInputBlock({ Name = "DevotionTest" })
 
 		return reward1
 	end
