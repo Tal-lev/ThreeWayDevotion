@@ -3,11 +3,11 @@ schemaVersion = "0.0.1"
 
 
 [package]
-namespace = "Tal"
+namespace = "JarlUlsfark"
 name = "ThreeWayDevotion"
 versionNumber = "1.0.0"
 description = "Adds a configurable chance for three-way devotion encounters when 3 or more gods have been met in a run."
-websiteUrl = "https://github.com/Tal/ThreeWayDevotion"
+websiteUrl = "https://github.com/Tal-lev/ThreeWayDevotion"
 containsNsfwContent = false
 
 [package.dependencies]
