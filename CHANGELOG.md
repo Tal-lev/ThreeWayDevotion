@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-01
+
 ### Added
 
 - First version of the mod!
+
+[unreleased]: https://github.com/Tal-lev/ThreeWayDevotion/compare/1.0.0...HEAD
+[1.0.0]: https://github.com/Tal-lev/ThreeWayDevotion/compare/04e8caf6102322e4ab8cb837d80463b07808569c...1.0.0
