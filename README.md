@@ -1,4 +1,4 @@
-# Mod name
+# ThreeWayDevotion
 
 Hades II mod that adds Three way Devotion encounters.
 
