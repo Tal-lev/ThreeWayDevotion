@@ -154,3 +154,60 @@ modutil.mod.Path.Wrap("SpawnRoomReward", function( base, eventSource, args )
 
 	return base( eventSource, args )
 end)
+
+-- 4. Depict the 3rd god's icon on the exit door reward preview for 3-way devotions
+modutil.mod.Path.Wrap("CreateDoorRewardPreview", function( base, exitDoor, chosenRewardType, chosenLootName, rewardStoreName, args )
+	base( exitDoor, chosenRewardType, chosenLootName, rewardStoreName, args )
+
+	local room = exitDoor.Room
+	if room == nil then
+		return
+	end
+	local rewardType = chosenRewardType or room.ChosenRewardType
+	if rewardType == "Devotion"
+		and room.RewardPreviewOverride == nil
+		and not HasHeroTraitValue( "HiddenRoomReward" )
+		and room.Encounter ~= nil
+		and room.Encounter.IsThreeWayDevotion
+		and room.Encounter.LootCName ~= nil
+		and exitDoor.AdditionalIcons ~= nil
+	then
+		local animName = LootData[room.Encounter.LootCName].DoorIcon
+		if animName ~= nil then
+			local doorIconOffsetX = exitDoor.RewardPreviewOffsetX or 0
+			local doorIconOffsetY = exitDoor.RewardPreviewOffsetY or 0
+			local doorIconOffsetZ = exitDoor.RewardPreviewOffsetZ or 130
+			local doorCIconId = SpawnObstacle({
+				Name = "RoomRewardPreview",
+				Group = "Combat_UI",
+				DestinationId = exitDoor.ObjectId,
+				SortById = true,
+				OffsetX = doorIconOffsetX,
+				OffsetY = doorIconOffsetY,
+				OffsetZ = doorIconOffsetZ + 38,
+			})
+			SetAnimation({ DestinationId = doorCIconId, Name = animName })
+			SetScale({ Id = doorCIconId, Fraction = 0.85 })
+			exitDoor.AdditionalIcons[animName] = doorCIconId
+			SetColor({ Id = doorCIconId, Color = {1.0, 1.0, 1.0, 0}, Duration = 0 })
+			SetColor({ Id = doorCIconId, Color = {0, 0, 0, 1}, Duration = 0.2 })
+			if IsHorizontallyFlipped({ Id = exitDoor.ObjectId }) then
+				FlipHorizontal({ Ids = { doorCIconId } })
+			end
+		end
+	end
+end)
+
+-- 5. Clean up the 3rd god's icon if the player rerolls a 3-way devotion door
+modutil.mod.Path.Wrap("AttemptRerollDoor", function( base, run, door )
+	if door ~= nil and door.Room ~= nil and door.Room.Encounter ~= nil and door.Room.Encounter.LootCName ~= nil then
+		local animName = LootData[door.Room.Encounter.LootCName].DoorIcon
+		if animName ~= nil and door.AdditionalIcons ~= nil and door.AdditionalIcons[animName] ~= nil then
+			Destroy({ Id = door.AdditionalIcons[animName] })
+			door.AdditionalIcons[animName] = nil
+		end
+		door.Room.Encounter.LootCName = nil
+		door.Room.Encounter.IsThreeWayDevotion = nil
+	end
+	return base( run, door )
+end)
